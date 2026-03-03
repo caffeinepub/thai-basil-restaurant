@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Thai Basil Design Tokens ──────────────────────────────────────────── */
+/* Palette: Deep Crimson · Antique Gold · Dark Walnut · Warm Ivory          */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Core Thai palette – OKLCH L C H (no oklch() wrapper) */
+    --thai-crimson:        0.44 0.18 22;     /* deep crimson red */
+    --thai-crimson-light:  0.56 0.16 24;     /* lighter red */
+    --thai-gold:           0.76 0.13 82;     /* antique gold */
+    --thai-gold-deep:      0.64 0.14 78;     /* deep gold */
+    --thai-walnut:         0.22 0.04 48;     /* dark walnut brown */
+    --thai-walnut-mid:     0.30 0.04 48;     /* mid walnut */
+    --thai-ivory:          0.97 0.02 90;     /* warm ivory */
+    --thai-ivory-warm:     0.94 0.03 88;     /* slightly warmer ivory */
+    --thai-cream:          0.92 0.02 80;     /* warm cream */
+    --thai-charcoal:       0.18 0.02 48;     /* near-black */
+
+    /* shadcn semantic tokens – light mode (warm ivory base) */
+    --background:              0.97 0.02 90;
+    --foreground:              0.18 0.02 48;
+    --card:                    0.99 0.01 90;
+    --card-foreground:         0.18 0.02 48;
+    --popover:                 0.99 0.01 90;
+    --popover-foreground:      0.18 0.02 48;
+    --primary:                 0.44 0.18 22;
+    --primary-foreground:      0.97 0.01 90;
+    --secondary:               0.92 0.03 82;
+    --secondary-foreground:    0.22 0.04 48;
+    --muted:                   0.93 0.02 85;
+    --muted-foreground:        0.48 0.03 48;
+    --accent:                  0.76 0.13 82;
+    --accent-foreground:       0.15 0.02 48;
+    --destructive:             0.52 0.20 25;
+    --destructive-foreground:  0.98 0 0;
+    --border:                  0.88 0.03 82;
+    --input:                   0.88 0.03 82;
+    --ring:                    0.64 0.14 78;
+
+    --chart-1: 0.44 0.18 22;
+    --chart-2: 0.76 0.13 82;
+    --chart-3: 0.56 0.10 50;
+    --chart-4: 0.64 0.14 78;
+    --chart-5: 0.72 0.08 60;
+
+    --sidebar:                  0.94 0.03 88;
+    --sidebar-foreground:       0.18 0.02 48;
+    --sidebar-primary:          0.44 0.18 22;
+    --sidebar-primary-foreground: 0.97 0.01 90;
+    --sidebar-accent:           0.92 0.03 82;
+    --sidebar-accent-foreground: 0.22 0.04 48;
+    --sidebar-border:           0.88 0.03 82;
+    --sidebar-ring:             0.64 0.14 78;
+  }
+
+  .dark {
+    --background:              0.16 0.03 48;
+    --foreground:              0.95 0.02 88;
+    --card:                    0.20 0.03 48;
+    --card-foreground:         0.95 0.02 88;
+    --popover:                 0.22 0.04 48;
+    --popover-foreground:      0.95 0.02 88;
+    --primary:                 0.76 0.13 82;
+    --primary-foreground:      0.16 0.03 48;
+    --secondary:               0.28 0.04 48;
+    --secondary-foreground:    0.90 0.02 88;
+    --muted:                   0.26 0.03 48;
+    --muted-foreground:        0.65 0.04 80;
+    --accent:                  0.44 0.18 22;
+    --accent-foreground:       0.95 0.02 88;
+    --destructive:             0.62 0.18 25;
+    --destructive-foreground:  0.98 0 0;
+    --border:                  1 0 0 / 10%;
+    --input:                   1 0 0 / 12%;
+    --ring:                    0.76 0.13 82;
+
+    --chart-1: 0.76 0.13 82;
+    --chart-2: 0.56 0.16 24;
+    --chart-3: 0.65 0.10 55;
+    --chart-4: 0.80 0.12 80;
+    --chart-5: 0.60 0.08 65;
+
+    --sidebar:                  0.20 0.03 48;
+    --sidebar-foreground:       0.95 0.02 88;
+    --sidebar-primary:          0.76 0.13 82;
+    --sidebar-primary-foreground: 0.16 0.03 48;
+    --sidebar-accent:           0.28 0.04 48;
+    --sidebar-accent-foreground: 0.90 0.02 88;
+    --sidebar-border:           1 0 0 / 10%;
+    --sidebar-ring:             0.76 0.13 82;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Typography Scale ────────────────────────────────────────────────────── */
+.font-display {
+  font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: 'Trebuchet MS', 'Lucida Grande', 'Lucida Sans Unicode', sans-serif;
+  font-weight: 400;
+}
+
+/* ─── Thai Basil Custom Utilities ─────────────────────────────────────────── */
+@layer utilities {
+  .text-thai-crimson   { color: oklch(var(--thai-crimson)); }
+  .text-thai-gold      { color: oklch(var(--thai-gold)); }
+  .text-thai-walnut    { color: oklch(var(--thai-walnut)); }
+  .text-thai-ivory     { color: oklch(var(--thai-ivory)); }
+  .text-thai-cream     { color: oklch(var(--thai-cream)); }
+
+  .bg-thai-crimson     { background-color: oklch(var(--thai-crimson)); }
+  .bg-thai-crimson-light { background-color: oklch(var(--thai-crimson-light)); }
+  .bg-thai-gold        { background-color: oklch(var(--thai-gold)); }
+  .bg-thai-gold-deep   { background-color: oklch(var(--thai-gold-deep)); }
+  .bg-thai-walnut      { background-color: oklch(var(--thai-walnut)); }
+  .bg-thai-walnut-mid  { background-color: oklch(var(--thai-walnut-mid)); }
+  .bg-thai-ivory       { background-color: oklch(var(--thai-ivory)); }
+  .bg-thai-ivory-warm  { background-color: oklch(var(--thai-ivory-warm)); }
+  .bg-thai-cream       { background-color: oklch(var(--thai-cream)); }
+  .bg-thai-charcoal    { background-color: oklch(var(--thai-charcoal)); }
+
+  .border-thai-gold    { border-color: oklch(var(--thai-gold)); }
+  .border-thai-crimson { border-color: oklch(var(--thai-crimson)); }
+
+  .section-dark {
+    background-color: oklch(var(--thai-walnut));
+    color: oklch(var(--thai-ivory));
+  }
+
+  .section-light {
+    background-color: oklch(var(--thai-ivory));
+    color: oklch(var(--thai-charcoal));
+  }
+
+  .section-cream {
+    background-color: oklch(var(--thai-cream));
+    color: oklch(var(--thai-charcoal));
+  }
+
+  .gold-divider {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--thai-gold)),
+      transparent
+    );
+  }
+
+  .text-shadow-warm {
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #e5d9c8 25%, #f0e8d8 50%, #e5d9c8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* stagger helpers */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* ─── Scrollbar Styling ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: oklch(var(--thai-walnut)); }
+::-webkit-scrollbar-thumb { background: oklch(var(--thai-gold)); border-radius: 3px; }
