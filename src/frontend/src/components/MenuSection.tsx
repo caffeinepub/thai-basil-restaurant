@@ -1,8 +1,38 @@
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMenuItems } from "@/hooks/useQueries";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { MenuItem } from "../backend.d";
+
+// ─── LocalStorage extended data ───────────────────────────────────────────────
+const LS_EXTENDED = "thai_basil_extended_data";
+const LS_CUSTOM_CATEGORIES = "thai_basil_custom_categories";
+
+interface ExtendedDishData {
+  imageUrl?: string;
+  offer?: string;
+  hidden?: boolean;
+}
+
+type ExtendedMap = Record<string, ExtendedDishData>;
+
+function loadExtended(): ExtendedMap {
+  try {
+    return JSON.parse(localStorage.getItem(LS_EXTENDED) ?? "{}") as ExtendedMap;
+  } catch {
+    return {};
+  }
+}
+
+function loadCustomCategories(): string[] {
+  try {
+    return JSON.parse(
+      localStorage.getItem(LS_CUSTOM_CATEGORIES) ?? "[]",
+    ) as string[];
+  } catch {
+    return [];
+  }
+}
 
 // ─── Static fallback data ──────────────────────────────────────────────────
 
@@ -214,7 +244,7 @@ const PLACEHOLDER_STYLES: Record<string, { bg: string; emoji: string }> = {
   Beverages: { bg: "from-teal-900 via-emerald-800 to-teal-700", emoji: "🧋" },
 };
 
-const CATEGORIES = [
+const DEFAULT_CATEGORIES = [
   "All",
   "Starters",
   "Soups",
@@ -226,8 +256,17 @@ const CATEGORIES = [
 
 // ─── Components ──────────────────────────────────────────────────────────────
 
-function MenuItemCard({ item, index }: { item: MenuItem; index: number }) {
-  const imageSrc = DISH_IMAGES[item.name];
+function MenuItemCard({
+  item,
+  index,
+  extData,
+}: {
+  item: MenuItem;
+  index: number;
+  extData: ExtendedDishData;
+}) {
+  // Prioritize admin-uploaded image, then static DISH_IMAGES map
+  const imageSrc = extData.imageUrl ?? DISH_IMAGES[item.name];
   const placeholder = PLACEHOLDER_STYLES[item.category] ?? {
     bg: "from-stone-800 via-stone-700 to-amber-800",
     emoji: "🍽️",
@@ -271,6 +310,11 @@ function MenuItemCard({ item, index }: { item: MenuItem; index: number }) {
         {item.isPopular && (
           <Badge className="absolute top-2 left-2 bg-thai-crimson text-thai-ivory border-none text-xs font-body font-semibold px-2 py-0.5 shadow-sm">
             ★ Customer Favorite
+          </Badge>
+        )}
+        {extData.offer && (
+          <Badge className="absolute bottom-2 left-2 bg-emerald-600/90 text-white border-none text-[10px] font-body font-semibold px-2 py-0.5 shadow-sm backdrop-blur-sm">
+            🏷 {extData.offer}
           </Badge>
         )}
       </div>
@@ -318,10 +362,32 @@ function SkeletonCard() {
 export function MenuSection() {
   const [activeCategory, setActiveCategory] = useState("All");
   const { data: backendItems, isLoading } = useMenuItems();
+  const [extMap, setExtMap] = useState<ExtendedMap>(loadExtended);
+  const [customCategories, setCustomCategories] =
+    useState<string[]>(loadCustomCategories);
+
+  // Re-read extended data & custom categories on focus (admin may have changed them)
+  useEffect(() => {
+    const refresh = () => {
+      setExtMap(loadExtended());
+      setCustomCategories(loadCustomCategories());
+    };
+    window.addEventListener("focus", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+
+  const CATEGORIES = [...DEFAULT_CATEGORIES, ...customCategories];
 
   // Use backend data if available, else fallback to static
-  const allItems =
+  const rawItems =
     backendItems && backendItems.length > 0 ? backendItems : STATIC_MENU;
+
+  // Filter out admin-hidden items
+  const allItems = rawItems.filter((item) => !extMap[String(item.id)]?.hidden);
 
   const filtered =
     activeCategory === "All"
@@ -396,7 +462,12 @@ export function MenuSection() {
         {!isLoading && filtered.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filtered.map((item, i) => (
-              <MenuItemCard key={Number(item.id)} item={item} index={i + 1} />
+              <MenuItemCard
+                key={Number(item.id)}
+                item={item}
+                index={i + 1}
+                extData={extMap[String(item.id)] ?? {}}
+              />
             ))}
           </div>
         )}

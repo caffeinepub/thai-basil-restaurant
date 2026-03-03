@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 interface NavigationProps {
   onReserve: () => void;
+  onAdminClick?: () => void;
 }
 
 const navLinks = [
@@ -15,7 +16,7 @@ const navLinks = [
   { href: "#contact", label: "Contact", ocid: "nav.contact_link" },
 ];
 
-export function Navigation({ onReserve }: NavigationProps) {
+export function Navigation({ onReserve, onAdminClick }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -76,6 +77,16 @@ export function Navigation({ onReserve }: NavigationProps) {
 
         {/* Desktop CTA */}
         <div className="hidden lg:flex items-center gap-3">
+          {onAdminClick && (
+            <button
+              type="button"
+              data-ocid="nav.admin_link"
+              onClick={onAdminClick}
+              className="text-xs font-body font-medium text-thai-gold/60 hover:text-thai-gold transition-colors tracking-wide uppercase"
+            >
+              Admin
+            </button>
+          )}
           <Button
             data-ocid="nav.reserve_button"
             onClick={onReserve}
@@ -114,6 +125,19 @@ export function Navigation({ onReserve }: NavigationProps) {
               {link.label}
             </a>
           ))}
+          {onAdminClick && (
+            <button
+              type="button"
+              data-ocid="nav.admin_link"
+              onClick={() => {
+                setMobileOpen(false);
+                onAdminClick();
+              }}
+              className="block py-3 px-3 text-thai-gold/70 hover:text-thai-gold hover:bg-white/5 rounded-md transition-colors font-body font-medium tracking-wide text-sm uppercase w-full text-left"
+            >
+              Admin
+            </button>
+          )}
           <div className="pt-3 pb-1">
             <Button
               data-ocid="nav.reserve_button"

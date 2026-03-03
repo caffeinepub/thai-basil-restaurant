@@ -2,6 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { useEffect, useState } from "react";
 import { SiWhatsapp } from "react-icons/si";
 import { AboutSection } from "./components/AboutSection";
+import { AdminPage } from "./components/AdminPage";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
 import { GallerySection } from "./components/GallerySection";
@@ -78,13 +79,27 @@ function useSEO() {
 
 export default function App() {
   const [reservationOpen, setReservationOpen] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(false);
 
   useSEO();
+
+  // Admin panel — full-screen takeover
+  if (showAdmin) {
+    return (
+      <>
+        <AdminPage onBack={() => setShowAdmin(false)} />
+        <Toaster richColors position="top-right" />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-thai-ivory">
       {/* Sticky Navigation */}
-      <Navigation onReserve={() => setReservationOpen(true)} />
+      <Navigation
+        onReserve={() => setReservationOpen(true)}
+        onAdminClick={() => setShowAdmin(true)}
+      />
 
       <main>
         {/* 1 — Hero */}
